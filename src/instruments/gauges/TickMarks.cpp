@@ -23,7 +23,7 @@ BEGIN_SLOT_MAP(TickMarks)
     ON_SLOT(2, setSlotQuantity,       base::Integer)
     ON_SLOT(3, setSlotGaugeLength,    base::INumber)
     ON_SLOT(4, setSlotFlip,           base::Boolean)
-    ON_SLOT(5, setTickGraphic,        graphics::Graphic)
+    ON_SLOT(5, setTickGraphic,        graphics::IGraphic)
 END_SLOT_MAP()
 
 TickMarks::TickMarks()
@@ -147,7 +147,7 @@ bool TickMarks::setSlotFlip(const base::Boolean* const x)
 //------------------------------------------------------------------------------
 // setTickGraphic() -- sets our graphic for using as tick marks
 //------------------------------------------------------------------------------
-bool TickMarks::setTickGraphic(const graphics::Graphic* const newGraphic)
+bool TickMarks::setTickGraphic(const graphics::IGraphic* const newGraphic)
 {
     bool ok{true};
     if (myGraphic != nullptr) {

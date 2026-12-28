@@ -22,7 +22,7 @@ void DialPointer::draw()
     double startAngle = getStartAngle();
     lcSaveMatrix();
         lcRotate((-pointerPos - startAngle) * static_cast<double>(base::angle::D2RCC));
-        graphics::Graphic::draw();
+        graphics::IGraphic::draw();
     lcRestoreMatrix();
 }
 

@@ -187,7 +187,7 @@ void Page::reset()
 base::Pair* Page::findBySelectName(const GLuint name)
 {
    // use our base class's functions to check normal components
-   base::Pair* q{Graphic::findBySelectName(name)};
+   base::Pair* q{IGraphic::findBySelectName(name)};
 
    // If still not found, check our subpage ...
    if (q == nullptr && cPage != nullptr) {

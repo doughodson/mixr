@@ -28,7 +28,7 @@ OBJS =  \
 	ColorRotary.o \
 	Display.o \
 	factory.o \
-	Graphic.o \
+	IGraphic.o \
 	Image.o \
 	Material.o \
 	Page.o \

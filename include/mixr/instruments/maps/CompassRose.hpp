@@ -2,7 +2,7 @@
 #ifndef __mixr_instruments_CompassRose_HPP__
 #define __mixr_instruments_CompassRose_HPP__
 
-#include "mixr/graphics/Graphic.hpp"
+#include "mixr/graphics/IGraphic.hpp"
 #include "mixr/base/qty/util/angle_utils.hpp"
 
 namespace mixr {
@@ -22,9 +22,9 @@ namespace instruments {
 //      UPDATE_VALUE5 -> displacement
 //      UPDATE_VALUE6 -> centered or not
 //------------------------------------------------------------------------------
-class CompassRose : public graphics::Graphic
+class CompassRose : public graphics::IGraphic
 {
-    DECLARE_SUBCLASS(CompassRose, graphics::Graphic)
+    DECLARE_SUBCLASS(CompassRose, graphics::IGraphic)
 
 public:
     CompassRose();

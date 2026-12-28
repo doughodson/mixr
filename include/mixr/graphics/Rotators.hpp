@@ -2,7 +2,7 @@
 #ifndef __mixr_graphics_Rotators_HPP__
 #define __mixr_graphics_Rotators_HPP__
 
-#include "Graphic.hpp"
+#include "IGraphic.hpp"
 
 #include "mixr/base/qty/util/angle_utils.hpp"
 
@@ -31,9 +31,9 @@ namespace graphics {
 // UPDATE_VALUE, and it will automatically convert to radians.  That is why there
 // is no onXRotateDeg with an Angle argument.
 //------------------------------------------------------------------------------
-class Rotators : public Graphic
+class Rotators : public IGraphic
 {
-    DECLARE_SUBCLASS(Rotators, Graphic)
+    DECLARE_SUBCLASS(Rotators, IGraphic)
 
 public:
     Rotators();

@@ -274,7 +274,7 @@ void Knob::draw()
     lcSaveMatrix();
     if (endless) lcRotate(angle * static_cast<double>(base::angle::D2RCC));
     else lcRotate(-degsRotation * static_cast<double>(base::angle::D2RCC));
-    Graphic::draw();
+    IGraphic::draw();
     lcRestoreMatrix();
 }
 

@@ -207,7 +207,7 @@ void Rotators::draw()
     if (xRot != -1) lcRotate(1, 0, 0, xRot);
     if (yRot != -1) lcRotate(0, 1, 0, yRot);
     if (zRot != -1) lcRotate(0, 0, 1, zRot);
-    Graphic::draw();
+    IGraphic::draw();
     lcRestoreMatrix();
 }
 

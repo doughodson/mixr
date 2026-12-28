@@ -1,7 +1,7 @@
 
 #include "mixr/graphics/fonts/ftgl/FtglHaloFont.hpp"
 
-#include "mixr/graphics/Graphic.hpp"
+#include "mixr/graphics/IGraphic.hpp"
 
 #include "mixr/base/numeric/INumber.hpp"
 #include "mixr/base/util/filesystem_utils.hpp"
@@ -73,7 +73,7 @@ void FtglHaloFont::outputText(const double x, const double y, const char* txt, c
     int nn {xferChars(cbuf,MSG_BUF_LEN,txt,n)};
     if (nn <= 0) return;
 
-    if (haloColor != nullptr) Graphic::lcColor3(haloColor->red(), haloColor->green(), haloColor->blue());
+    if (haloColor != nullptr) IGraphic::lcColor3(haloColor->red(), haloColor->green(), haloColor->blue());
     // default to black if we have no color specified
     else glColor3f(0,0,0);
 
@@ -160,7 +160,7 @@ void FtglHaloFont::outputText(const char* txt, const int n, const bool vf, const
     int nn{xferChars(cbuf,MSG_BUF_LEN,txt,n)};
     if (nn <= 0) return;
 
-    if (haloColor != nullptr) Graphic::lcColor3(haloColor->red(), haloColor->green(), haloColor->blue());
+    if (haloColor != nullptr) IGraphic::lcColor3(haloColor->red(), haloColor->green(), haloColor->blue());
     // default to black if we have no color specified
     else glColor3f(0,0,0);
 

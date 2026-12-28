@@ -2,7 +2,7 @@
 #ifndef __mixr_instruments_Instrument_HPP__
 #define __mixr_instruments_Instrument_HPP__
 
-#include "mixr/graphics/Graphic.hpp"
+#include "mixr/graphics/IGraphic.hpp"
 
 namespace mixr {
 namespace base { class Boolean; class INumber; class Table1; }
@@ -10,7 +10,7 @@ namespace instruments {
 
 //------------------------------------------------------------------------------
 // Class: Instrument
-// Base class: graphics::Graphic -> Instrument
+// Base class: graphics::IGraphic -> Instrument
 //
 // Description: Base class for all instruments, this class will receive a value
 // via an UPDATE_INSTRUMENTS command, and from there will determine (if we have a
@@ -22,9 +22,9 @@ namespace instruments {
 //      it if there is a scaling table available.  The flag allowPassing will
 //      determine if we pass the token down to our component instruments or not.
 //------------------------------------------------------------------------------
-class Instrument : public graphics::Graphic
+class Instrument : public graphics::IGraphic
 {
-    DECLARE_SUBCLASS(Instrument, graphics::Graphic)
+    DECLARE_SUBCLASS(Instrument, graphics::IGraphic)
 
 public:
     Instrument();

@@ -6,7 +6,7 @@
 
 namespace mixr {
 namespace base { class Integer; class INumber; }
-namespace graphics { class Graphic; }
+namespace graphics { class IGraphic; }
 namespace instruments {
 
 //------------------------------------------------------------------------------
@@ -32,24 +32,24 @@ public:
 
     double getLength() const                     { return length; }
     int  getQuantity() const                     { return quantity; }
-    graphics::Graphic* getTickGraphic() const    { return myGraphic;  }
+    graphics::IGraphic* getTickGraphic() const   { return myGraphic;  }
 
     virtual bool setLength(const double);
     virtual bool setQuantity(const int);
-    virtual bool setTickGraphic(const graphics::Graphic* const);
+    virtual bool setTickGraphic(const graphics::IGraphic* const);
 
     void drawFunc() override;
 
 private:
-    double length{1.0};    // tick mark length (if not a graphic)
-    int quantity{1};       // how many tick marks will we have?
-    graphics::Graphic* myGraphic{};  // our graphic (if we choose to use on for a tick mark)
+    double length{1.0};               // tick mark length (if not a graphic)
+    int quantity{1};                  // how many tick marks will we have?
+    graphics::IGraphic* myGraphic{};  // our graphic (if we choose to use on for a tick mark)
 
 private:
     // slot table helper methods
     bool setSlotLength(const base::INumber* const);
     bool setSlotQuantity(const base::Integer* const);
-    bool setSlotTickGraphic(const graphics::Graphic* const);
+    bool setSlotTickGraphic(const graphics::IGraphic* const);
 };
 
 }

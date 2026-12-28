@@ -2,7 +2,7 @@
 #ifndef __mixr_graphics_Polygon_HPP__
 #define __mixr_graphics_Polygon_HPP__
 
-#include "Graphic.hpp"
+#include "IGraphic.hpp"
 
 namespace mixr {
 namespace graphics {
@@ -62,9 +62,9 @@ namespace graphics {
 //       is defined by the plane equation coefficients, 'coeff'.
 //
 //------------------------------------------------------------------------------
-class Polygon : public Graphic
+class Polygon : public IGraphic
 {
-    DECLARE_SUBCLASS(Polygon, Graphic)
+    DECLARE_SUBCLASS(Polygon, IGraphic)
 
 public:
       enum { A=0, B=1, C=2, D=3 };

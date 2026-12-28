@@ -2,7 +2,7 @@
 #ifndef __mixr_instruments_Button_HPP__
 #define __mixr_instruments_Button_HPP__
 
-#include "mixr/graphics/Graphic.hpp"
+#include "mixr/graphics/IGraphic.hpp"
 
 namespace mixr {
 namespace base { class INumber; }
@@ -12,9 +12,9 @@ namespace instruments {
 // Class: Button
 // Description: Generic button that knows when it is clicked
 //------------------------------------------------------------------------------
-class Button : public graphics::Graphic
+class Button : public graphics::IGraphic
 {
-    DECLARE_SUBCLASS(Button,graphics::Graphic)
+    DECLARE_SUBCLASS(Button,graphics::IGraphic)
 
 public:
     Button();

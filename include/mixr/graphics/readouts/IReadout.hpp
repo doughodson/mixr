@@ -2,7 +2,7 @@
 #ifndef __mixr_graphics_IReadout_HPP__
 #define __mixr_graphics_IReadout_HPP__
 
-#include "mixr/graphics/Graphic.hpp"
+#include "mixr/graphics/IGraphic.hpp"
 #include "mixr/base/String.hpp"
 
 #include "mixr/base/util/str_utils.hpp"
@@ -34,9 +34,9 @@ namespace graphics {
 //      font           <Identifier>  ! specific font name we wish to use (default: 0)
 //      startCharPos   <Integer>     ! our starting character position (we may want to skip!) (default: 0)
 //------------------------------------------------------------------------------
-class IReadout : public Graphic
+class IReadout : public IGraphic
 {
-   DECLARE_SUBCLASS(IReadout, Graphic)
+   DECLARE_SUBCLASS(IReadout, IGraphic)
 
 public:
    enum class Mode { Display, Input };

@@ -39,7 +39,7 @@ void Translator::draw()
     // we are just translating here
     glPushMatrix();
         glTranslated(static_cast<double>(myXPos), static_cast<double>(myYPos), static_cast<double>(myZPos));
-        Graphic::draw();
+        IGraphic::draw();
     glPopMatrix();
 }
 

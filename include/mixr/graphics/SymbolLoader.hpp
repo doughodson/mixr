@@ -96,7 +96,7 @@ public:
    int getSymbolType(const int idx) const;
 
    // Returns the symbol index for 'mySymbol', or zero if not found.
-   int getSymbolIndex(const graphics::Graphic* const mySymbol) const;
+   int getSymbolIndex(const graphics::IGraphic* const mySymbol) const;
 
    // Returns the symbol at index 'idx', or zero if not found
    SlSymbol* getSymbol(const int idx);
@@ -228,7 +228,7 @@ public:
    double getHeadingDeg() const;             // Returns heading (degs)
    double getHeadingRad() const;             // heading (rads)
    base::Degrees* getHdgAngleObj() const;    // base::Angle object that holds the heading value
-   Graphic* getHdgGraphics() const;          // Graphic object named 'hdg' to handle heading rotation
+   IGraphic* getHdgGraphics() const;         // IGraphic object named 'hdg' to handle heading rotation
 
    void setVisible(const bool);              // set our visibility
    void setLatLonFlag(const bool);           // Sets the lat/lon flag (if true we're using lat/lon, else XY)
@@ -246,7 +246,7 @@ public:
    void setSymbolPair(base::Pair* const p);      // Sets the graphical component
    void setHeadingDeg(const double h);           // Sets the (optional) heading (degrees)
    void setHdgAngleObj(base::Degrees* const p);  // Sets the base::Angle object that holds the heading value
-   void setHdgGraphics(Graphic* const p);        // Sets the graphic object named 'hdg' to handle heading rotation
+   void setHdgGraphics(IGraphic* const p);       // Sets the graphic object named 'hdg' to handle heading rotation
 
 private:
    void initData();
@@ -269,7 +269,7 @@ private:
 
    double hdg{};              // symbol heading (degrees)
    bool hdgValid{};           // Heading valid flag
-   Graphic* phdg{};           // Object named 'hdg' to handle heading rotation
+   IGraphic* phdg{};          // Object named 'hdg' to handle heading rotation
    base::Degrees* hdgAng{};   // Value sent to the heading 'hdg' object
 };
 
@@ -317,7 +317,7 @@ inline double SlSymbol::getScreenYPos() const            { return yScreenPos; }
 inline double SlSymbol::getHeadingDeg() const            { return hdg; }
 inline double SlSymbol::getHeadingRad() const            { return static_cast<double>(hdg * base::angle::D2RCC); }
 inline base::Degrees* SlSymbol::getHdgAngleObj() const   { return hdgAng; }
-inline Graphic* SlSymbol::getHdgGraphics() const         { return phdg; }
+inline IGraphic* SlSymbol::getHdgGraphics() const        { return phdg; }
 
 inline void SlSymbol::setXPosition(const double v)       { xPos = v; }
 inline void SlSymbol::setYPosition(const double v)       { yPos = v; }

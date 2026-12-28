@@ -2,7 +2,7 @@
 #ifndef __mixr_instruments_SolenoidSwitch_HPP__
 #define __mixr_instruments_SolenoidSwitch_HPP__
 
-#include "mixr/graphics/Graphic.hpp"
+#include "mixr/graphics/IGraphic.hpp"
 #include <array>
 
 namespace mixr {
@@ -18,9 +18,9 @@ namespace instruments {
 // center position (no holding).
 // You can retrieve the button position at any time, or
 //------------------------------------------------------------------------------
-class SolenoidSwitch : public graphics::Graphic
+class SolenoidSwitch : public graphics::IGraphic
 {
-    DECLARE_SUBCLASS(SolenoidSwitch, graphics::Graphic)
+    DECLARE_SUBCLASS(SolenoidSwitch, graphics::IGraphic)
 
 public:
     SolenoidSwitch();

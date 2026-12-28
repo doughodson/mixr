@@ -415,7 +415,7 @@ void IGlutDisplay::reshapeSubWindow()
 // 4) Returns zero(0) when there are no entries in the select buffer or if the
 //    Graphic for the select ID is not found.
 //-----------------------------------------------------------------------------
-graphics::Graphic* IGlutDisplay::pick(const int item)
+graphics::IGraphic* IGlutDisplay::pick(const int item)
 {
    GLint viewport[4];
    glGetIntegerv(GL_VIEWPORT,viewport);
@@ -462,7 +462,7 @@ graphics::Graphic* IGlutDisplay::pick(const int item)
 
    if (getDisplayOrientation() != Orientation::NORMAL) glPopMatrix();
 
-   Graphic* selected = findSelected(hits, sbuff, item);
+   IGraphic* selected = findSelected(hits, sbuff, item);
 
    glMatrixMode(GL_PROJECTION);
    glPopMatrix();
@@ -489,9 +489,9 @@ void IGlutDisplay::clearSelectBuffer(GLuint sbuff[], const int size)
 // 4) Returns zero(0) when there are no entries in the select buffer or if the
 //    Graphic for the select ID is not found.
 //-----------------------------------------------------------------------------
-graphics::Graphic* IGlutDisplay::findSelected(const GLint hits, const GLuint sbuff[], const int item)
+graphics::IGraphic* IGlutDisplay::findSelected(const GLint hits, const GLuint sbuff[], const int item)
 {
-   Graphic* sel = nullptr;
+   IGraphic* sel = nullptr;
    GLuint id = 0;
 
    // ---
@@ -563,7 +563,7 @@ graphics::Graphic* IGlutDisplay::findSelected(const GLint hits, const GLuint sbu
    if (id > 0) {
       base::Pair* pair = findBySelectName(id);
       if (pair != nullptr) {
-         sel = static_cast<Graphic*>(pair->object());
+         sel = static_cast<IGraphic*>(pair->object());
       }
    }
 
@@ -632,7 +632,7 @@ void IGlutDisplay::mouseMotionEvent(const int x, const int y)
    }
 
    if (picked != nullptr) {
-      Graphic* selected = pick();
+      IGraphic* selected = pick();
       if (selected != nullptr) {
          if (selected != picked) {
             picked->event(ON_CANCEL);
@@ -675,7 +675,7 @@ void IGlutDisplay::passiveMotionEvent(const int x, const int y)
 void IGlutDisplay::mouseEvent(const int button, const int state, const int x, const int y)
 {
    if (button == GLUT_LEFT_BUTTON && state == GLUT_DOWN) {
-      Graphic* selected = pick();
+      IGraphic* selected = pick();
       if (selected != nullptr) {
          selected->event(INPUT_LEFT_EDGE);
          if (picked != nullptr) picked->unref();

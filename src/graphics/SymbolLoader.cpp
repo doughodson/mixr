@@ -106,13 +106,13 @@ int SymbolLoader::getSymbolType(const int idx) const
 // getSymbolIndex() - returns the symbol index for a particular object, if
 // it exists in our list of symbols.  If it doesn't exist, we return 0.
 //------------------------------------------------------------------------------
-int SymbolLoader::getSymbolIndex(const graphics::Graphic* const mySymbol) const
+int SymbolLoader::getSymbolIndex(const graphics::IGraphic* const mySymbol) const
 {
    int index{};
    for (int i = 0; i < MAX_SYMBOLS; i++) {
       if (symbols[i] != nullptr) {
          base::Pair* p{symbols[i]->getSymbolPair()};
-         const auto graph = static_cast<graphics::Graphic*>(p->object());
+         const auto graph = static_cast<graphics::IGraphic*>(p->object());
          if (mySymbol == graph) index = (i + 1);
       }
    }
@@ -188,11 +188,11 @@ int SymbolLoader::addSymbol(const int nType, const char* const id, int specName)
    if (templates != nullptr) {
 
       // Find the graphic template for this type symbol, and make
-      // sure that the template is a graphics::Graphic, since it
+      // sure that the template is a graphics::IGraphic, since it
       // will be used as the symbol's graphical component.
       base::Pair* tpair{templates->getPosition(nType)};
       if (tpair != nullptr) {
-         const auto tg = dynamic_cast<graphics::Graphic*>(tpair->object());
+         const auto tg = dynamic_cast<graphics::IGraphic*>(tpair->object());
          if (tg != nullptr) {
 
             // Find an empty symbol slot in our master symbol table
@@ -205,18 +205,18 @@ int SymbolLoader::addSymbol(const int nType, const char* const id, int specName)
                   // Clone the graphic template and set it as the
                   // symbol's graphical component.
                   base::Pair* newPair{tpair->clone()};
-                  const auto newGraph = static_cast<graphics::Graphic*>(newPair->object());
+                  const auto newGraph = static_cast<graphics::IGraphic*>(newPair->object());
 
                   // Set the new graphical component's select name
                   GLuint mySelName {};
                   if (specName > 0) mySelName = specName;
-                  else mySelName = graphics::Graphic::getNewSelectName();
+                  else mySelName = graphics::IGraphic::getNewSelectName();
                   newGraph->setSelectName(mySelName);
 
                   // Add the symbol's graphical component to our component list.
                   {
                      base::PairStream* comp{getComponents()};
-                     base::IComponent::processComponents(comp, typeid(graphics::Graphic), newPair);
+                     base::IComponent::processComponents(comp, typeid(graphics::IGraphic), newPair);
                      if (comp != nullptr) comp->unref();
                   }
 
@@ -257,25 +257,25 @@ bool SymbolLoader::setSymbolType(const int idx, const int nType)
          if (templates != nullptr) {
             base::Pair* tpair{templates->getPosition(nType)};
             if (tpair != nullptr) {
-               const auto tg = dynamic_cast<graphics::Graphic*>(tpair->object());
+               const auto tg = dynamic_cast<graphics::IGraphic*>(tpair->object());
                if (tg != nullptr) {
 
                   // Get the symbol's old graphical component
                   const auto oldPair = static_cast<base::Pair*>(symbols[i]->getSymbolPair());
-                  const auto oldG = static_cast<graphics::Graphic*>(oldPair->object());
+                  const auto oldG = static_cast<graphics::IGraphic*>(oldPair->object());
 
                   // Clone the new graphical component from the template
                   base::Pair* newPair{tpair->clone()};
 
                   // Set the new graphical component's select name using the old's
-                  const auto newGraph = static_cast<graphics::Graphic*>(newPair->object());
+                  const auto newGraph = static_cast<graphics::IGraphic*>(newPair->object());
                   GLuint mySelName{oldG->getSelectName()};
                   newGraph->setSelectName(mySelName);
 
                   // Add the new and remove the old components from our subcomponent list
                   {
                      base::PairStream* comp = getComponents();
-                     base::IComponent::processComponents(comp, typeid(graphics::Graphic), newPair, oldG);
+                     base::IComponent::processComponents(comp, typeid(graphics::IGraphic), newPair, oldG);
                      if (comp != nullptr) comp->unref();
                   }
 
@@ -315,10 +315,10 @@ bool SymbolLoader::removeSymbol(const int idx)
          {
             // Get the symbol's graphical component
             base::Pair* pair{symbols[i]->getSymbolPair()};
-            const auto g = static_cast<graphics::Graphic*>(pair->object());
+            const auto g = static_cast<graphics::IGraphic*>(pair->object());
 
             base::PairStream* x = getComponents();
-            base::IComponent::processComponents(x, typeid(graphics::Graphic), nullptr, g);
+            base::IComponent::processComponents(x, typeid(graphics::IGraphic), nullptr, g);
             x->unref();
          }
 
@@ -487,7 +487,7 @@ bool SymbolLoader::updateSymbolText(const int idx, const char* name, const char 
          // Get its graphical component
          const auto p = static_cast<base::Pair*>(symbols[i]->getSymbolPair());
          if (p != nullptr) {
-            auto g = static_cast<graphics::Graphic*>(p->object());
+            auto g = static_cast<graphics::IGraphic*>(p->object());
             if (g != nullptr) {
 
                // If we were passed a name then use it to find the subcomponent
@@ -496,7 +496,7 @@ bool SymbolLoader::updateSymbolText(const int idx, const char* name, const char 
                   base::Pair* spair {g->findByName(name)};
                   if (spair != nullptr) {
                      // subcomponent found by name
-                     g = static_cast<graphics::Graphic*>(spair->object());
+                     g = static_cast<graphics::IGraphic*>(spair->object());
                   } else {
                      // no subcomponent was found by that name
                      g = nullptr;
@@ -536,7 +536,7 @@ bool SymbolLoader::updateSymbolText(const int idx, const char* name, const doubl
          // Get its graphical component
          const auto p = static_cast<base::Pair*>(symbols[i]->getSymbolPair());
          if (p != nullptr) {
-            auto g = dynamic_cast<graphics::Graphic*>(p->object());
+            auto g = dynamic_cast<graphics::IGraphic*>(p->object());
             if (g != nullptr) {
 
                // If we were passed a name then use it to find the subcomponent
@@ -545,7 +545,7 @@ bool SymbolLoader::updateSymbolText(const int idx, const char* name, const doubl
                   base::Pair* spair = g->findByName(name);
                   if (spair != nullptr) {
                      // subcomponent found by name
-                     g = static_cast<graphics::Graphic*>(spair->object());
+                     g = static_cast<graphics::IGraphic*>(spair->object());
                   }
                   else {
                      // no subcomponent was found by that name
@@ -589,7 +589,7 @@ bool SymbolLoader:: setSymbolVisible(const int idx, const char* name, bool visib
          // Get its graphical component
          base::Pair* p{symbols[i]->getSymbolPair()};
          if (p != nullptr) {
-            auto g = static_cast<graphics::Graphic*>(p->object());
+            auto g = static_cast<graphics::IGraphic*>(p->object());
             if (g != nullptr) {
 
                // If we were passed a name then use it to find the subcomponent
@@ -598,7 +598,7 @@ bool SymbolLoader:: setSymbolVisible(const int idx, const char* name, bool visib
                   base::Pair* spair = g->findByName(name);
                   if (spair != nullptr) {
                      // subcomponent found by name
-                     g = static_cast<graphics::Graphic*>(spair->object());
+                     g = static_cast<graphics::IGraphic*>(spair->object());
                   }
                   else {
                      // no subcomponent was found by that name
@@ -632,7 +632,7 @@ bool SymbolLoader::setSymbolFlashRate(const int idx, const char* name, const dou
          // Get its graphical component
          base::Pair* p{symbols[i]->getSymbolPair()};
          if (p != nullptr) {
-            auto g = static_cast<graphics::Graphic*>(p->object());
+            auto g = static_cast<graphics::IGraphic*>(p->object());
             if (g != nullptr) {
 
                // If we were passed a name then use it to find the subcomponent
@@ -641,7 +641,7 @@ bool SymbolLoader::setSymbolFlashRate(const int idx, const char* name, const dou
                   base::Pair* spair{g->findByName(name)};
                   if (spair != nullptr) {
                      // subcomponent found by name
-                     g = static_cast<graphics::Graphic*>(spair->object());
+                     g = static_cast<graphics::IGraphic*>(spair->object());
                   } else {
                      // no subcomponent was found by that name
                      g = nullptr;
@@ -673,7 +673,7 @@ bool SymbolLoader::setSymbolColor(const int idx, const char* name, const base::I
          // Get its graphical component
          const auto p = static_cast<base::Pair*>(symbols[i]->getSymbolPair());
          if (p != nullptr) {
-            auto g = dynamic_cast<graphics::Graphic*>(p->object());
+            auto g = dynamic_cast<graphics::IGraphic*>(p->object());
             if (g != nullptr) {
 
                // If we were passed a name then use it to find the subcomponent
@@ -682,7 +682,7 @@ bool SymbolLoader::setSymbolColor(const int idx, const char* name, const base::I
                   base::Pair* spair = g->findByName(name);
                   if (spair != nullptr) {
                      // subcomponent found by name
-                     g = static_cast<graphics::Graphic*>(spair->object());
+                     g = static_cast<graphics::IGraphic*>(spair->object());
                   }
                   else {
                      // no subcomponent was found by that name
@@ -715,7 +715,7 @@ bool SymbolLoader::setSymbolColor(const int idx, const char* name, const base::I
          // Get its graphical component
          const auto p = static_cast<base::Pair*>(symbols[i]->getSymbolPair());
          if (p != nullptr) {
-            auto g = dynamic_cast<graphics::Graphic*>(p->object());
+            auto g = dynamic_cast<graphics::IGraphic*>(p->object());
             if (g != nullptr) {
 
                // If we were passed a name then use it to find the subcomponent
@@ -724,7 +724,7 @@ bool SymbolLoader::setSymbolColor(const int idx, const char* name, const base::I
                   base::Pair* spair {g->findByName(name)};
                   if (spair != nullptr) {
                      // subcomponent found by name
-                     g = static_cast<graphics::Graphic*>(spair->object());
+                     g = static_cast<graphics::IGraphic*>(spair->object());
                   }
                   else {
                      // no subcomponent was found by that name
@@ -753,7 +753,7 @@ bool SymbolLoader::updateSymbolSelectName(const int idx, const int newSN)
       if (symbols[i] != nullptr) {
          const auto pair = static_cast<base::Pair*>(symbols[i]->getSymbolPair());
          if (pair != nullptr) {
-            const auto graphic = static_cast<graphics::Graphic*>(pair->object());
+            const auto graphic = static_cast<graphics::IGraphic*>(pair->object());
             if (graphic != nullptr) graphic->setSelectName(newSN);
          }
          ok = true;
@@ -835,7 +835,7 @@ void SymbolLoader::draw()
 
                // Get the pointer to the symbol's graphical component
                base::Pair* p{symbols[i]->getSymbolPair()};
-               const auto g = static_cast<graphics::Graphic*>(p->object());
+               const auto g = static_cast<graphics::IGraphic*>(p->object());
 
                // We need the symbol's position in screen coordinates (inches) ...
                auto xScn = static_cast<double>(symbols[i]->getScreenXPos());
@@ -902,11 +902,11 @@ void SymbolLoader::draw()
                   // rotate the symbol's heading subcomponent (if needed)
                   // -- sending a 'Z' rotation event to a component named 'hdg'
                   if (symbols[i]->isHeadingValid()) {
-                     graphics::Graphic* phdg{symbols[i]->getHdgGraphics()};
+                     graphics::IGraphic* phdg{symbols[i]->getHdgGraphics()};
                      if (phdg == nullptr) {
                         const auto hpair = static_cast<base::Pair*>(g->findByName("hdg"));
                         if (hpair != nullptr) {
-                           phdg = dynamic_cast<Graphic*>(hpair->object());
+                           phdg = dynamic_cast<IGraphic*>(hpair->object());
                            symbols[i]->setHdgGraphics(phdg);
                         }
                      }
@@ -933,7 +933,7 @@ void SymbolLoader::draw()
             // When the symbol visibility flag is false ...
             else {
                base::Pair* p{symbols[i]->getSymbolPair()};
-               const auto g = static_cast<graphics::Graphic*>(p->object());
+               const auto g = static_cast<graphics::IGraphic*>(p->object());
                g->setVisibility(false);
             }
          }
@@ -950,7 +950,7 @@ void SymbolLoader::draw()
       for (int i = 0; i < MAX_SYMBOLS; i++) {
          if (symbols[i] != nullptr) {
             base::Pair* p{symbols[i]->getSymbolPair()};
-            const auto g = static_cast<graphics::Graphic*>(p->object());
+            const auto g = static_cast<graphics::IGraphic*>(p->object());
             if (g->isVisible()) g->lcRestoreMatrix();
          }
       }
@@ -1113,7 +1113,7 @@ void SlSymbol::setHdgAngleObj(base::Degrees* const v)
    hdgAng = v;
 }
 
-void SlSymbol::setHdgGraphics(Graphic* const v)
+void SlSymbol::setHdgGraphics(IGraphic* const v)
 {
    phdg = v;
 }

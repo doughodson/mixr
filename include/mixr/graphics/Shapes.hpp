@@ -2,7 +2,7 @@
 #ifndef __mixr_graphics_Shapes_HPP__
 #define __mixr_graphics_Shapes_HPP__
 
-#include "Graphic.hpp"
+#include "IGraphic.hpp"
 
 namespace mixr {
 namespace base { class INumber; }
@@ -18,9 +18,9 @@ namespace graphics {
 //  slices    <Integer>   ! Number of slices in the circle (i.e. number of sides)
 //                        ! (default: 16)
 //------------------------------------------------------------------------------
-class Circle : public Graphic
+class Circle : public IGraphic
 {
-    DECLARE_SUBCLASS(Circle, Graphic)
+    DECLARE_SUBCLASS(Circle, IGraphic)
 
 public:
     Circle();
@@ -178,9 +178,9 @@ private:
 //   Draws a point for each vertex
 //
 //------------------------------------------------------------------------------
-class Point : public Graphic
+class Point : public IGraphic
 {
-    DECLARE_SUBCLASS(Point, Graphic)
+    DECLARE_SUBCLASS(Point, IGraphic)
 public:
     Point();
     void drawFunc() override;
@@ -197,9 +197,9 @@ public:
 //    Draws a line based on a set of vertices
 //
 //------------------------------------------------------------------------------
-class LineLoop : public Graphic
+class LineLoop : public IGraphic
 {
-    DECLARE_SUBCLASS(LineLoop, Graphic)
+    DECLARE_SUBCLASS(LineLoop, IGraphic)
 public:
     LineLoop();
     void drawFunc() override;
@@ -220,9 +220,9 @@ public:
 //      Returns number of segments.
 //
 //------------------------------------------------------------------------------
-class Line : public Graphic
+class Line : public IGraphic
 {
-    DECLARE_SUBCLASS(Line, Graphic)
+    DECLARE_SUBCLASS(Line, IGraphic)
 public:
     Line();
 
@@ -247,9 +247,9 @@ private:
 // Description:
 //      Simple openGL quad strip
 //------------------------------------------------------------------------------
-class Quad : public Graphic
+class Quad : public IGraphic
 {
-    DECLARE_SUBCLASS(Quad, Graphic)
+    DECLARE_SUBCLASS(Quad, IGraphic)
 public:
     Quad();
 

@@ -1,6 +1,6 @@
 
-#ifndef __mixr_graphics_Graphic_HPP__
-#define __mixr_graphics_Graphic_HPP__
+#ifndef __mixr_graphics_IGraphic_HPP__
+#define __mixr_graphics_IGraphic_HPP__
 
 #include "mixr/base/IComponent.hpp"
 #include "mixr/base/osg/Vec2d"
@@ -31,14 +31,14 @@ class Material;
 
 
 //------------------------------------------------------------------------------
-// Class:       Graphic
+// Class:       IGraphic
 // Base class:  Object -> IComponent -> Graphic
 //
 // Description: Base class for the graphic objects.  Provides list of vertices,
 //              transformation matrix, color, linewidth, etc.
 //              NOTE: Graphic objects REQUIRE a Display class to function.
 //
-// Factory name: Graphic
+// Factory name: IGraphic
 // Slots:
 //    color              <Color>        ! Color (default: 0)
 //    color              <Identifier>   ! Color by name (default: 0)
@@ -221,12 +221,12 @@ class Material;
 //      lower than this, so there is no confusion in the pick() routine.
 //
 //------------------------------------------------------------------------------
-class Graphic : public base::IComponent
+class IGraphic : public base::IComponent
 {
-   DECLARE_SUBCLASS(Graphic, base::IComponent)
+   DECLARE_SUBCLASS(IGraphic, base::IComponent)
 
 public:
-   Graphic();
+   IGraphic();
 
    Display* getDisplay();
    virtual void draw();
@@ -486,24 +486,24 @@ private:
    bool setSlotTranslateLight(base::PairStream* const);
 };
 
-inline GLuint Graphic::getNewSelectName()
+inline GLuint IGraphic::getNewSelectName()
 {
    return autoSelName++;
 }
 
-inline void Graphic::lcSaveMatrix()
+inline void IGraphic::lcSaveMatrix()
 {
    m1 = m;
    haveMatrix1 = haveMatrix;
 }
 
-inline void Graphic::lcRestoreMatrix()
+inline void IGraphic::lcRestoreMatrix()
 {
    m = m1;
    haveMatrix = haveMatrix1;
 }
 
-inline void Graphic::lcRotate(const double a)
+inline void IGraphic::lcRotate(const double a)
 {
    base::Matrixd rr;
    rr.makeRotate(a, 0.0f, 0.0f, 1.0f);
@@ -511,7 +511,7 @@ inline void Graphic::lcRotate(const double a)
    haveMatrix = true;
 }
 
-inline void Graphic::lcRotate(const double x, const double y, const double z, const double a)
+inline void IGraphic::lcRotate(const double x, const double y, const double z, const double a)
 {
    base::Matrixd rr;
    rr.makeRotate(a, x, y, z);
@@ -519,7 +519,7 @@ inline void Graphic::lcRotate(const double x, const double y, const double z, co
    haveMatrix = true;
 }
 
-inline void Graphic::lcScale(const double s)
+inline void IGraphic::lcScale(const double s)
 {
    base::Matrixd ss;
    ss.makeScale(s,s,s);
@@ -527,7 +527,7 @@ inline void Graphic::lcScale(const double s)
    haveMatrix = true;
 }
 
-inline void Graphic::lcScale(const double sx, const double sy)
+inline void IGraphic::lcScale(const double sx, const double sy)
 {
    base::Matrixd ss;
    ss.makeScale(sx,sy,1.0f);
@@ -535,7 +535,7 @@ inline void Graphic::lcScale(const double sx, const double sy)
    haveMatrix = true;
 }
 
-inline void Graphic::lcTranslate(const double x, const double y)
+inline void IGraphic::lcTranslate(const double x, const double y)
 {
    base::Matrixd tt;
    tt.makeTranslate(x,y,0.0f);
@@ -543,7 +543,7 @@ inline void Graphic::lcTranslate(const double x, const double y)
    haveMatrix = true;
 }
 
-inline void Graphic::lcTranslate(const double x, const double y, const double z)
+inline void IGraphic::lcTranslate(const double x, const double y, const double z)
 {
    base::Matrixd tt;
    tt.makeTranslate(x,y,z);

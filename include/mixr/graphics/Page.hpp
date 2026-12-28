@@ -2,7 +2,7 @@
 #ifndef __mixr_graphics_Page_HPP__
 #define __mixr_graphics_Page_HPP__
 
-#include "Graphic.hpp"
+#include "IGraphic.hpp"
 #include "mixr/base/Identifier.hpp"
 
 #include <array>
@@ -34,9 +34,9 @@ namespace graphics {
 //  BUTTON_HIT    <String>  ! handle button hits (with button name) as page change requests
 //  ON_ANYKEY     <int>     ! handle keyboard inputs as page change requests
 //------------------------------------------------------------------------------
-class Page : public Graphic
+class Page : public IGraphic
 {
-   DECLARE_SUBCLASS(Page, Graphic)
+   DECLARE_SUBCLASS(Page, IGraphic)
 
 public:
    Page()                                       { STANDARD_CONSTRUCTOR() }

@@ -1,5 +1,5 @@
 
-#include "mixr/graphics/Graphic.hpp"
+#include "mixr/graphics/IGraphic.hpp"
 #include "mixr/graphics/Display.hpp"
 #include "mixr/graphics/ColorRotary.hpp"
 #include "mixr/graphics/Material.hpp"
@@ -17,12 +17,12 @@
 namespace mixr {
 namespace graphics {
 
-IMPLEMENT_SUBCLASS(Graphic, "Graphic")
+IMPLEMENT_SUBCLASS(IGraphic, "IGraphic")
 
-double Graphic::fTimer{};
-GLuint Graphic::autoSelName{0x00800000};
+double IGraphic::fTimer{};
+GLuint IGraphic::autoSelName{0x00800000};
 
-BEGIN_SLOTTABLE(Graphic)
+BEGIN_SLOTTABLE(IGraphic)
     "color",                //  1: color
     "linewidth",            //  2: linewidth
     "flashRate",            //  3: Flash rate (Hz)
@@ -45,9 +45,9 @@ BEGIN_SLOTTABLE(Graphic)
     "mask",                 // 20: Color Masking
     "material",             // 21: Sets the current material
     "translateLight",       // 22: Translate our current light to a new position (BEFORE DRAWING)
-END_SLOTTABLE(Graphic)
+END_SLOTTABLE(IGraphic)
 
-BEGIN_SLOT_MAP(Graphic)
+BEGIN_SLOT_MAP(IGraphic)
     ON_SLOT( 1, setSlotColor,              base::IColor)
     ON_SLOT( 1, setSlotColor,              base::Identifier)
     ON_SLOT( 2, setSlotLineWidth,          base::INumber)
@@ -75,7 +75,7 @@ BEGIN_SLOT_MAP(Graphic)
     ON_SLOT(22, setSlotTranslateLight,     base::PairStream)
 END_SLOT_MAP()
 
-BEGIN_EVENT_HANDLER(Graphic)
+BEGIN_EVENT_HANDLER(IGraphic)
     ON_EVENT_OBJ(SET_COLOR,      setColor,             base::IColor)       // Color given as a base::Color object (e.g., rgb)
     ON_EVENT_OBJ(SET_COLOR,      setColor,             base::Identifier)   // Color given as a string (e.g., "red")
     ON_EVENT_OBJ(SET_COLOR,      setColor,             base::INumber)       // Color given as a value (for a color rotary, e.g., 4 is the fourth color in the rotary list)
@@ -87,14 +87,14 @@ BEGIN_EVENT_HANDLER(Graphic)
     ON_EVENT_OBJ(SET_VISIBILITY, onSetVisibilityEvent, base::Boolean)
 END_EVENT_HANDLER()
 
-Graphic::Graphic()
+IGraphic::IGraphic()
 {
     STANDARD_CONSTRUCTOR()
 
     initData();
 }
 
-void Graphic::initData()
+void IGraphic::initData()
 {
     // No transforms
     m.makeIdentity();
@@ -103,7 +103,7 @@ void Graphic::initData()
     lightPos.set(0.0, 0.0, 1.0, 0.0);
 }
 
-void Graphic::copyData(const Graphic& org, const bool cc)
+void IGraphic::copyData(const IGraphic& org, const bool cc)
 {
     BaseClass::copyData(org);
     if (cc) initData();
@@ -176,7 +176,7 @@ void Graphic::copyData(const Graphic& org, const bool cc)
 //------------------------------------------------------------------------------
 // deleteData() -- delete this object's data
 //------------------------------------------------------------------------------
-void Graphic::deleteData()
+void IGraphic::deleteData()
 {
     // Delete display lists
     if (dlist > 0) {
@@ -228,7 +228,7 @@ void Graphic::deleteData()
 // findBySelectName() -- find one of our components by its GL Select (pick) name
 //                    (our children first then grandchildren)
 //------------------------------------------------------------------------------
-base::Pair* Graphic::findBySelectName(const GLuint name)
+base::Pair* IGraphic::findBySelectName(const GLuint name)
 {
     base::Pair* q = nullptr;
     base::PairStream* subcomponents = getComponents();
@@ -236,14 +236,14 @@ base::Pair* Graphic::findBySelectName(const GLuint name)
         const base::IList::Item* item = subcomponents->getFirstItem();
         while (item != nullptr && q == nullptr) {
             const auto p = const_cast<base::Pair*>(static_cast<const base::Pair*>(item->getValue()));
-            const auto gobj = dynamic_cast<Graphic*>(p->object());
+            const auto gobj = dynamic_cast<IGraphic*>(p->object());
             if (gobj != nullptr && gobj->getSelectName() == name) q = p;
             item = item->getNext();
         }
         item = subcomponents->getFirstItem();
         while (item != nullptr && q == nullptr) {
             const auto p = const_cast<base::Pair*>(static_cast<const base::Pair*>(item->getValue()));
-            const auto gobj = dynamic_cast<Graphic*>(p->object());
+            const auto gobj = dynamic_cast<IGraphic*>(p->object());
             if (gobj != nullptr) q = gobj->findBySelectName(name);
             item = item->getNext();
         }
@@ -257,12 +257,12 @@ base::Pair* Graphic::findBySelectName(const GLuint name)
 //------------------------------------------------------------------------------
 // flashTimer() --
 //------------------------------------------------------------------------------
-double Graphic::flashTimer()
+double IGraphic::flashTimer()
 {
     return fTimer;
 }
 
-double Graphic::flashTimer(const double dt)
+double IGraphic::flashTimer(const double dt)
 {
     return (fTimer += dt);
 }
@@ -271,14 +271,14 @@ double Graphic::flashTimer(const double dt)
 //------------------------------------------------------------------------------
 // flashOn(), flashOff() -- flash control flip/flop
 //------------------------------------------------------------------------------
-bool Graphic::flashOn() const
+bool IGraphic::flashOn() const
 {
    double hc = fRate*2.0f;          // Half cycles per second
    double count = fTimer*hc;        // Number of half cycles since start
    return (static_cast<int>(count) & 0x1) != 0; // Flash is ON during odd half cycles
 }
 
-bool Graphic::flashOff() const
+bool IGraphic::flashOff() const
 {
    return !flashOn();
 }
@@ -287,7 +287,7 @@ bool Graphic::flashOff() const
 //-----------------------------------------------------------------------------
 // getDisplay() -- Returns a pointer to our display
 //-----------------------------------------------------------------------------
-Display* Graphic::getDisplay()
+Display* IGraphic::getDisplay()
 {
     if (displayPtr == nullptr) {
         if ( isClassType(typeid(Display))) {
@@ -307,7 +307,7 @@ Display* Graphic::getDisplay()
 //------------------------------------------------------------------------------
 // getStdLineWidth() - get the standard line width
 //------------------------------------------------------------------------------
-GLfloat Graphic::getStdLineWidth()
+GLfloat IGraphic::getStdLineWidth()
 {
     return getDisplay()->getStdLineWidth();
 }
@@ -315,7 +315,7 @@ GLfloat Graphic::getStdLineWidth()
 //------------------------------------------------------------------------------
 // setTextureName() - sets the name of our texture on the fly
 //------------------------------------------------------------------------------
-bool Graphic::setTextureName(const char* newName)
+bool IGraphic::setTextureName(const char* newName)
 {
     if (newName != nullptr) {
         if (texName == nullptr)
@@ -331,7 +331,7 @@ bool Graphic::setTextureName(const char* newName)
 //------------------------------------------------------------------------------
 // setupMaterial -- enable material and set it, depending on the type
 //------------------------------------------------------------------------------
-void Graphic::setupMaterial()
+void IGraphic::setupMaterial()
 {
     Material* tempMat = materialObj;
 
@@ -386,7 +386,7 @@ void Graphic::setupMaterial()
 //------------------------------------------------------------------------------
 // draw -- draw this object and its children
 //------------------------------------------------------------------------------
-void Graphic::draw()
+void IGraphic::draw()
 {
     Display* display{getDisplay()};
 
@@ -490,7 +490,7 @@ void Graphic::draw()
         IComponent* s{getSelectedComponent()};
         if (s != nullptr) {
             // When we've selected only one
-            const auto selected0 = dynamic_cast<Graphic*>(s);
+            const auto selected0 = dynamic_cast<IGraphic*>(s);
             if (selected0 != nullptr) {
                 selected0->draw();
             }
@@ -500,7 +500,7 @@ void Graphic::draw()
             base::IList::Item* item{subcomponents->getFirstItem()};
             while (item != nullptr) {
                 const auto pair = static_cast<base::Pair*>(item->getValue());
-                const auto obj = dynamic_cast<Graphic*>( pair->object() );
+                const auto obj = dynamic_cast<IGraphic*>( pair->object() );
                 if (obj != nullptr) obj->draw();
                 item = item->getNext();
             }
@@ -537,7 +537,7 @@ void Graphic::draw()
 //------------------------------------------------------------------------------
 // drawFunc -- function to do the actual OpenGL drawing
 //------------------------------------------------------------------------------
-void Graphic::drawFunc()
+void IGraphic::drawFunc()
 {
 }
 
@@ -545,7 +545,7 @@ void Graphic::drawFunc()
 //------------------------------------------------------------------------------
 // Set Functions
 //------------------------------------------------------------------------------
-bool Graphic::setFlashRate(const double r)
+bool IGraphic::setFlashRate(const double r)
 {
     if (r >= 0.0) {
         fRate = r;
@@ -554,55 +554,55 @@ bool Graphic::setFlashRate(const double r)
     else return false;
 }
 
-bool Graphic::setSelectName(const GLuint v)
+bool IGraphic::setSelectName(const GLuint v)
 {
     selName = v;
     return true;
 }
 
-bool Graphic::setLineWidth(const GLfloat v)
+bool IGraphic::setLineWidth(const GLfloat v)
 {
     linewidth = v;
     return true;
 }
 
-bool Graphic::setVisibility(const bool v)
+bool IGraphic::setVisibility(const bool v)
 {
     visible = v;
     return true;
 }
 
-bool Graphic::setScissorX(const double newX)
+bool IGraphic::setScissorX(const double newX)
 {
     scissorX = newX;
     return true;
 }
 
-bool Graphic::setScissorWidth(const double newWidth)
+bool IGraphic::setScissorWidth(const double newWidth)
 {
     scissorWidth = newWidth;
     return true;
 }
 
-bool Graphic::setScissorY(const double newY)
+bool IGraphic::setScissorY(const double newY)
 {
     scissorY = newY;
     return true;
 }
 
-bool Graphic::setScissorHeight(const double newHeight)
+bool IGraphic::setScissorHeight(const double newHeight)
 {
     scissorHeight = newHeight;
     return true;
 }
 
-bool Graphic::setDisplayList(const GLuint v)
+bool IGraphic::setDisplayList(const GLuint v)
 {
     dlist = v;
     return true;
 }
 
-bool Graphic::setDisableDisplayList(const bool flg)
+bool IGraphic::setDisableDisplayList(const bool flg)
 {
     noDisplayList = flg;
     return true;
@@ -612,7 +612,7 @@ bool Graphic::setDisableDisplayList(const bool flg)
 // cursor() -- Returns true if text cursor should be seen within this
 //             object and the position of the cursor.
 //------------------------------------------------------------------------------
-bool Graphic::cursor(int* ln, int* cp) const
+bool IGraphic::cursor(int* ln, int* cp) const
 {
    *ln = 0;
    *cp = 0;
@@ -624,7 +624,7 @@ bool Graphic::cursor(int* ln, int* cp) const
 // setupMatrix() -- setup the transformation matrix based on the list of
 //                  transforms.
 //------------------------------------------------------------------------------
-void Graphic::setupMatrix()
+void IGraphic::setupMatrix()
 {
     // Start out with an identity matrix
     m.makeIdentity();
@@ -648,7 +648,7 @@ void Graphic::setupMatrix()
 //------------------------------------------------------------------------------
 // setColor() -- set this object's color (using an base::IColor)
 //------------------------------------------------------------------------------
-bool Graphic::setColor(const base::IColor* cobj)
+bool IGraphic::setColor(const base::IColor* cobj)
 {
     // Unref old colors
     if (color != nullptr)     { color->unref(); color = nullptr; }
@@ -665,7 +665,7 @@ bool Graphic::setColor(const base::IColor* cobj)
 //------------------------------------------------------------------------------
 // setColor() -- set this object's color (using an base::Identifier)
 //------------------------------------------------------------------------------
-bool Graphic::setColor(const base::Identifier* cnobj)
+bool IGraphic::setColor(const base::Identifier* cnobj)
 {
     // Unref old colors
     if (color != nullptr)     { color->unref(); color = nullptr; }
@@ -682,7 +682,7 @@ bool Graphic::setColor(const base::Identifier* cnobj)
 // setColor() -- set this object's color (using an base::INumber)
 // This is used with a color rotary
 //------------------------------------------------------------------------------
-bool Graphic::setColor(const base::INumber* const cnobj)
+bool IGraphic::setColor(const base::INumber* const cnobj)
 {
     // Unref our color name (if we have one)
     if (colorName != nullptr) { colorName->unref(); colorName = nullptr; }
@@ -701,7 +701,7 @@ bool Graphic::setColor(const base::INumber* const cnobj)
 //------------------------------------------------------------------------------
 
 // handle the SET_TEXTURE event
-bool Graphic::onSetTextureId(const base::Integer* const msg)
+bool IGraphic::onSetTextureId(const base::Integer* const msg)
 {
    bool ok{};
    if (msg != nullptr) {
@@ -714,19 +714,19 @@ bool Graphic::onSetTextureId(const base::Integer* const msg)
 }
 
 // onSetLineWidthEvent -- handle the SET_LINEWIDTH event
-bool Graphic::onSetLineWidthEvent(const base::INumber* const msg)
+bool IGraphic::onSetLineWidthEvent(const base::INumber* const msg)
 {
     return setSlotLineWidth(msg);
 }
 
 // onSetFlashRateEvent -- handle the SET_FLASHRATE event
-bool Graphic::onSetFlashRateEvent(const base::INumber* const msg)
+bool IGraphic::onSetFlashRateEvent(const base::INumber* const msg)
 {
     return setSlotFlashRate(msg);
 }
 
 // onSetVisibilityEvent -- handle the SET_VISIBILITY event
-bool Graphic::onSetVisibilityEvent(const base::Boolean* const msg)
+bool IGraphic::onSetVisibilityEvent(const base::Boolean* const msg)
 {
    bool ok{};
    if (msg != nullptr) {
@@ -744,7 +744,7 @@ bool Graphic::onSetVisibilityEvent(const base::Boolean* const msg)
 //    Returns false if the original line is outside of the clip box, and therefore
 //    the endpoints are not changed.
 //------------------------------------------------------------------------------
-bool Graphic::clipLine2D(
+bool IGraphic::clipLine2D(
             base::Vec2d* ep1,     // Line endpoint #1
             base::Vec2d* ep2,     // Line endpoint #2
             const double minX,    // Clip box min X value
@@ -859,7 +859,7 @@ bool Graphic::clipLine2D(
 //------------------------------------------------------------------------------
 // Sets the vertices
 //------------------------------------------------------------------------------
-bool Graphic::setVertices(const base::Vec3d* const v, const unsigned int n)
+bool IGraphic::setVertices(const base::Vec3d* const v, const unsigned int n)
 {
    // Delete any old vertices
    if (vertices != nullptr) {
@@ -882,7 +882,7 @@ bool Graphic::setVertices(const base::Vec3d* const v, const unsigned int n)
 //------------------------------------------------------------------------------
 // Sets the normals
 //------------------------------------------------------------------------------
-bool Graphic::setNormals(const base::Vec3d* const v, const unsigned int n)
+bool IGraphic::setNormals(const base::Vec3d* const v, const unsigned int n)
 {
    // Delete any old vertices
    if (norms != nullptr) {
@@ -905,7 +905,7 @@ bool Graphic::setNormals(const base::Vec3d* const v, const unsigned int n)
 //------------------------------------------------------------------------------
 // Sets the texture coordinates
 //------------------------------------------------------------------------------
-bool Graphic::setTextureCoord(const base::Vec2d* const v, const unsigned int n)
+bool IGraphic::setTextureCoord(const base::Vec2d* const v, const unsigned int n)
 {
    // Delete any old texture coordinates
    if (texCoord != nullptr) {
@@ -929,20 +929,20 @@ bool Graphic::setTextureCoord(const base::Vec2d* const v, const unsigned int n)
 // this is for creating your own texture... make sure you create a texture before
 // you call this function!
 //------------------------------------------------------------------------------
-bool Graphic::setTexture(const GLuint newTex)
+bool IGraphic::setTexture(const GLuint newTex)
 {
    texture = newTex;
    return true;
 }
 
-bool Graphic::setLightPosition(const double x, const double y, const double z, const double w)
+bool IGraphic::setLightPosition(const double x, const double y, const double z, const double w)
 {
     lightPos.set(x, y, z, w);
     lightMoved = true;
     return true;
     }
 
-bool Graphic::setLightPosition(base::Vec4d& newPos)
+bool IGraphic::setLightPosition(base::Vec4d& newPos)
 {
     lightPos = newPos;
     return true;
@@ -951,7 +951,7 @@ bool Graphic::setLightPosition(base::Vec4d& newPos)
 //------------------------------------------------------------------------------
 // setMaterial() -- sets our material (by name)
 //------------------------------------------------------------------------------
-bool Graphic::setMaterial(const base::Identifier* const x)
+bool IGraphic::setMaterial(const base::Identifier* const x)
 {
     // Unref old materials
     if (materialObj != nullptr) { materialObj->unref(); materialObj = nullptr; }
@@ -967,7 +967,7 @@ bool Graphic::setMaterial(const base::Identifier* const x)
 //------------------------------------------------------------------------------
 // setMaterial() -- sets our material (by material object)
 //------------------------------------------------------------------------------
-bool Graphic::setMaterial(const graphics::Material* const x)
+bool IGraphic::setMaterial(const graphics::Material* const x)
 {
     // Unref old material
     if (materialObj != nullptr) { materialObj->unref(); materialObj = nullptr; }
@@ -982,21 +982,21 @@ bool Graphic::setMaterial(const graphics::Material* const x)
 }
 
 // setStippling() - set the stippling value
-bool Graphic::setStippling(const bool x)
+bool IGraphic::setStippling(const bool x)
 {
    stipple = x;
    return true;
 }
 
 // setStippleFactor() - set the stipple factor value
-bool Graphic::setStippleFactor(const GLuint x)
+bool IGraphic::setStippleFactor(const GLuint x)
 {
    stippleFactor = x;
    return true;
 }
 
 // setStipplePattern() - set the stipple pattern value
-bool Graphic::setStipplePattern(const GLushort x)
+bool IGraphic::setStipplePattern(const GLushort x)
 {
    stipplePattern = x;
    return true;
@@ -1006,14 +1006,14 @@ bool Graphic::setStipplePattern(const GLushort x)
 // processComponets() -- process our components; make sure the are all of
 // type Graphic (or derived); tell them that we are their container
 //------------------------------------------------------------------------------
-void Graphic::processComponents(
+void IGraphic::processComponents(
       base::PairStream* const list,
       const std::type_info&,
       base::Pair* const add,
       base::IComponent* const remove
    )
 {
-   base::IComponent::processComponents(list, typeid(Graphic),add,remove);
+   base::IComponent::processComponents(list, typeid(IGraphic),add,remove);
 }
 
 //------------------------------------------------------------------------------
@@ -1021,7 +1021,7 @@ void Graphic::processComponents(
 //------------------------------------------------------------------------------
 
 // setSlotTransformList() -- set the list of transformations
-bool Graphic::setSlotTransformList(base::PairStream* list)
+bool IGraphic::setSlotTransformList(base::PairStream* list)
 {
     bool ok = true;
     if (transforms != nullptr) transforms->unref();
@@ -1048,7 +1048,7 @@ bool Graphic::setSlotTransformList(base::PairStream* list)
 }
 
 // setSlotSingleTransform() -- makes a list out of a single base::Transform
-bool Graphic::setSlotSingleTransform(base::ITransform* const sobj)
+bool IGraphic::setSlotSingleTransform(base::ITransform* const sobj)
 {
     const auto list = new base::PairStream();
     const auto pair = new base::Pair("1", sobj);
@@ -1060,7 +1060,7 @@ bool Graphic::setSlotSingleTransform(base::ITransform* const sobj)
 }
 
 // setSlotTranslateLight() -- tell us where to translate our light
-bool Graphic::setSlotTranslateLight(base::PairStream* const x)
+bool IGraphic::setSlotTranslateLight(base::PairStream* const x)
 {
     double temp[4] { 0.0, 0.0, 1.0, 0.0 };
     base::IList::Item* item{x->getFirstItem()};
@@ -1082,85 +1082,85 @@ bool Graphic::setSlotTranslateLight(base::PairStream* const x)
     return true;
 }
 
-bool Graphic::setSlotColor(const base::IColor* const color)
+bool IGraphic::setSlotColor(const base::IColor* const color)
 {
    return setColor(color);
 }
 
-bool Graphic::setSlotColor(const base::Identifier* const color)
+bool IGraphic::setSlotColor(const base::Identifier* const color)
 {
    return setColor(color);
 }
 
 // setSlotLineWidth -- set this object's line width
-bool Graphic::setSlotLineWidth(const base::INumber* const x)
+bool IGraphic::setSlotLineWidth(const base::INumber* const x)
 {
     return setLineWidth( static_cast<const GLfloat>(x->asDouble()));
 }
 
 // setSlotFlashRate -- set this object's flash rate
-bool Graphic::setSlotFlashRate(const base::INumber* const x)
+bool IGraphic::setSlotFlashRate(const base::INumber* const x)
 {
     return setFlashRate(x->asDouble());
 }
 
 // setSlotNoDisplayList() --  True to disable display list (default false)
-bool Graphic::setSlotNoDisplayList(const base::Boolean* const x)
+bool IGraphic::setSlotNoDisplayList(const base::Boolean* const x)
 {
     return setDisableDisplayList(x->asBool());
 }
 
 //  setSlotSubcomponentsFirst() --  Draw component graphics first (default: draw own graphics first)
-bool Graphic::setSlotSubcomponentsFirst(const base::Boolean* const x)
+bool IGraphic::setSlotSubcomponentsFirst(const base::Boolean* const x)
 {
     postDraw = x->asBool();
     return true;
 }
 
 // setSlotSelectName() -- GL Select Buffer name (e.g., glPushName())  (unsigned integer)
-bool Graphic::setSlotSelectName(const base::INumber* const x)
+bool IGraphic::setSlotSelectName(const base::INumber* const x)
 {
     return setSelectName(static_cast<GLuint>(x->asInt()));
 }
 
 // setSlotScissorX() - sets our x point for scissoring
-bool Graphic::setSlotScissorX(const base::INumber* const x)
+bool IGraphic::setSlotScissorX(const base::INumber* const x)
 {
     return setScissorX(x->asDouble());
 }
 
 // setSlotScissorWidth() - sets how far out we are going to scissor horizontally
-bool Graphic::setSlotScissorWidth(const base::INumber* const x)
+bool IGraphic::setSlotScissorWidth(const base::INumber* const x)
 {
     return setScissorWidth(x->asDouble());
 }
 
 // setSlotScissorY() - sets our y point for scissoring
-bool Graphic::setSlotScissorY(const base::INumber* const x)
+bool IGraphic::setSlotScissorY(const base::INumber* const x)
 {
     return setScissorY(x->asDouble());
 }
 
 // setSlotScissorHeight() - sets how far out we are going to scissor vertically
-bool Graphic::setSlotScissorHeight(const base::INumber* const x)
+bool IGraphic::setSlotScissorHeight(const base::INumber* const x)
 {
     return setScissorHeight(x->asDouble());
 }
 
 // setSlotStippling() - sets our stipple boolean value
-bool Graphic::setSlotStippling(const base::Boolean* const x)
+bool IGraphic::setSlotStippling(const base::Boolean* const x)
 {
     return setStippling(x->asBool());
 }
 
 // setSlotStippleFactor() - sets our stipple factor integer value
-bool Graphic::setSlotStippleFactor(const base::Integer* const x)
+bool IGraphic::setSlotStippleFactor(const base::Integer* const x)
 {
     return setStippleFactor(static_cast<GLuint>(x->asInt()));
 }
 
 // setSlotStipplePattern() - sets our stipple pattern integer value
-bool Graphic::setSlotStipplePattern(const base::Integer* const x)
+bool IGraphic::setSlotStipplePattern(const base::Integer* const x)
 {
    bool ok{};
    int v{x->asInt()};
@@ -1173,12 +1173,12 @@ bool Graphic::setSlotStipplePattern(const base::Integer* const x)
 }
 
 // setSlotVisibility() - sets our visibility boolean value
-bool Graphic::setSlotVisibility(const base::Boolean* const x)
+bool IGraphic::setSlotVisibility(const base::Boolean* const x)
 {
    return setVisibility(x->asBool());
 }
 // setSlotMask - determines if we turn off our color guns or not
-bool Graphic::setSlotMask(const base::Boolean* const x)
+bool IGraphic::setSlotMask(const base::Boolean* const x)
 {
    mask = x->asBool();
    return true;
@@ -1192,7 +1192,7 @@ bool Graphic::setSlotMask(const base::Boolean* const x)
 //     vertices: { [ 1 2 3 ]  [ 4 5 6 ] [ 7 8 9 ] }
 // ---
 //------------------------------------------------------------------------------
-bool Graphic::setSlotVertices(const base::PairStream* const x)
+bool IGraphic::setSlotVertices(const base::PairStream* const x)
 {
     bool ok{true};
 
@@ -1239,7 +1239,7 @@ bool Graphic::setSlotVertices(const base::PairStream* const x)
 // example --
 //     normals: { [ 1 2 3 ]  [ 4 5 6 ] [ 7 8 9 ] }
 //------------------------------------------------------------------------------
-bool Graphic::setSlotNormals(const base::PairStream* const x)
+bool IGraphic::setSlotNormals(const base::PairStream* const x)
 {
     bool ok{true};
 
@@ -1269,7 +1269,7 @@ bool Graphic::setSlotNormals(const base::PairStream* const x)
                     nn++;
                 }else {
                     if (isMessageEnabled(MSG_ERROR)) {
-                        std::cerr << "Graphic::setVertices: Coordinates not in [ x y ] or [ x y z ] form!" << std::endl;
+                        std::cerr << "IGraphic::setVertices: Coordinates not in [ x y ] or [ x y z ] form!" << std::endl;
                     }
                     ok = false;
                 }
@@ -1287,7 +1287,7 @@ bool Graphic::setSlotNormals(const base::PairStream* const x)
 //     texCoord: { [ 1 2 ]  [ 4 5 ] [ 7 8 ] }
 //
 //------------------------------------------------------------------------------
-bool Graphic::setSlotTexCoord(const base::PairStream* const x)
+bool IGraphic::setSlotTexCoord(const base::PairStream* const x)
 {
     bool ok{true};
 
@@ -1314,7 +1314,7 @@ bool Graphic::setSlotTexCoord(const base::PairStream* const x)
                     ntc++;
                 } else {
                     if (isMessageEnabled(MSG_ERROR)) {
-                        std::cerr << "Graphic::setTexCoord: Coordinates not in [ s t ] form!" << std::endl;
+                        std::cerr << "IGraphic::setTexCoord: Coordinates not in [ s t ] form!" << std::endl;
                     }
                     ok = false;
                 }
@@ -1328,7 +1328,7 @@ bool Graphic::setSlotTexCoord(const base::PairStream* const x)
 //------------------------------------------------------------------------------
 // setSlotTextureName() -- sets the name of the texture
 //------------------------------------------------------------------------------
-bool Graphic::setSlotTextureName(base::Identifier* x)
+bool IGraphic::setSlotTextureName(base::Identifier* x)
 {
     texName = x;
     return true;

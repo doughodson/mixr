@@ -1,7 +1,7 @@
 
 #include "mixr/graphics/readouts/Rotary.hpp"
 
-#include "mixr/graphics/Graphic.hpp"
+#include "mixr/graphics/IGraphic.hpp"
 #include "mixr/base/numeric/Integer.hpp"
 #include "mixr/base/Pair.hpp"
 
@@ -33,7 +33,7 @@ void Rotary::draw()
       int start{1};
       base::Pair* p{findByIndex(start)};
       while (p != nullptr) {
-         const auto g = dynamic_cast<graphics::Graphic*>(p->object());
+         const auto g = dynamic_cast<graphics::IGraphic*>(p->object());
          if (g != nullptr) g->draw();
          p = findByIndex(++start);
       }

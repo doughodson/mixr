@@ -221,10 +221,10 @@ public:
    virtual void setMouse(const int x, const int y, Display* const subdisplay = nullptr);
 
    // Returns the current 'focus'
-   virtual Graphic* focus() const;
+   virtual IGraphic* focus() const;
 
    // Sets and returns the current 'focus'
-   virtual Graphic* focus(Graphic* s);
+   virtual IGraphic* focus(IGraphic* s);
 
    // Keyboard event handlers -- passes keyboard events to the focus
    virtual void keyboardEvent(const int key);
@@ -333,7 +333,7 @@ private:
     std::string name;                              // Display name
     base::PairStream* subdisplays {};              // Sub-displays
 
-    Graphic* focusPtr {};                          // Input focus
+    IGraphic* focusPtr {};                          // Input focus
     base::PairStream* materials {};                // list of material objects
 
     base::PairStream* textures {};                 // List of textures

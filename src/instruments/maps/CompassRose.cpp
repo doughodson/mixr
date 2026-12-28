@@ -209,7 +209,7 @@ void CompassRose::draw()
     lcSaveMatrix();
         if (!centered) lcTranslate(0, displacement);
         lcRotate(rot);
-        graphics::Graphic::draw();
+        graphics::IGraphic::draw();
     lcRestoreMatrix();
 }
 

@@ -2,7 +2,7 @@
 #ifndef __mixr_graphics_Translator_HPP__
 #define __mixr_graphics_Translator_HPP__
 
-#include "Graphic.hpp"
+#include "IGraphic.hpp"
 
 namespace mixr {
 namespace base { class Number; }
@@ -20,9 +20,9 @@ namespace graphics {
 //      UPDATE_VALUE2 -> moves y
 //      UPDATE_VALUE3 -> moves z
 //------------------------------------------------------------------------------
-class Translator : public Graphic
+class Translator : public IGraphic
 {
-    DECLARE_SUBCLASS(Translator, Graphic)
+    DECLARE_SUBCLASS(Translator, IGraphic)
 
 public:
     Translator();

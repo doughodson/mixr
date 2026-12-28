@@ -126,10 +126,10 @@ protected:
    static int findRegisteredWinId(const IGlutDisplay* dp);
 
    // pick/select stuff
-   virtual Graphic* pick(const int item = -1);
+   virtual IGraphic* pick(const int item = -1);
    void printSelectBuffer(const GLint hits, const GLuint sbuff[]);
    void clearSelectBuffer(GLuint sbuff[], const int size);
-   virtual Graphic* findSelected(const GLint hits, const GLuint sbuff[], const int item = 0);
+   virtual IGraphic* findSelected(const GLint hits, const GLuint sbuff[], const int item = 0);
 
 private:
    static const int MAX_DISPLAYS{500};     // Maximum number of GlutDisplay classes
@@ -167,9 +167,9 @@ private:
 
    // Registered GlutDisplay list
    static int idList[MAX_DISPLAYS];                    // List of window IDs
-   static IGlutDisplay* displayList[MAX_DISPLAYS];      // Display List
+   static IGlutDisplay* displayList[MAX_DISPLAYS];     // Display List
    static int numGlutDisplays;                         // Number of GlutDisplays
-   Graphic* picked {};                                 // our "picked graphic"
+   IGraphic* picked {};                                // our "picked graphic"
 
 private:
    // slot table helper methods

@@ -19,7 +19,7 @@ END_SLOTTABLE(DialTickMarks)
 BEGIN_SLOT_MAP(DialTickMarks)
     ON_SLOT(1, setSlotLength,       base::INumber)
     ON_SLOT(2, setSlotQuantity,     base::Integer)
-    ON_SLOT(3, setSlotTickGraphic,  graphics::Graphic)
+    ON_SLOT(3, setSlotTickGraphic,  graphics::IGraphic)
 END_SLOT_MAP()
 
 DialTickMarks::DialTickMarks()
@@ -103,7 +103,7 @@ bool DialTickMarks::setSlotQuantity(const base::Integer* const newQ)
     return ok;
 }
 
-bool DialTickMarks::setSlotTickGraphic(const graphics::Graphic* const graphic)
+bool DialTickMarks::setSlotTickGraphic(const graphics::IGraphic* const graphic)
 {
     return setTickGraphic(graphic);
 }
@@ -112,7 +112,7 @@ bool DialTickMarks::setSlotTickGraphic(const graphics::Graphic* const graphic)
 //------------------------------------------------------------------------------
 // setTickGraphic() -- sets our graphic for using as tick marks
 //------------------------------------------------------------------------------
-bool DialTickMarks::setTickGraphic(const graphics::Graphic* const newGraphic)
+bool DialTickMarks::setTickGraphic(const graphics::IGraphic* const newGraphic)
 {
     bool ok = true;
     if (myGraphic != nullptr) {

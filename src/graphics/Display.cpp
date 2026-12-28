@@ -390,12 +390,12 @@ void Display::setMouse(const int x, const int y, Display* const subdisplay)
 //------------------------------------------------------------------------------
 // focus() -- set/return the input 'focus'
 //------------------------------------------------------------------------------
-Graphic* Display::focus() const
+IGraphic* Display::focus() const
 {
    return focusPtr;
 }
 
-Graphic* Display::focus(Graphic* s)
+IGraphic* Display::focus(IGraphic* s)
 {
    return (focusPtr = s);
 }

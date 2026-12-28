@@ -3,7 +3,7 @@
 
 #include "mixr/base/IObject.hpp"
 
-#include "mixr/graphics/Graphic.hpp"
+#include "mixr/graphics/IGraphic.hpp"
 #include "mixr/graphics/Display.hpp"
 #include "mixr/graphics/Shapes.hpp"
 #include "mixr/graphics/Polygon.hpp"
@@ -49,8 +49,8 @@ base::IObject* factory(const std::string& name)
     base::IObject* obj{};
 
     // general graphic classes
-    if ( name == Graphic::getFactoryName() ) {
-        obj = new Graphic();
+    if ( name == IGraphic::getFactoryName() ) {
+        obj = new IGraphic();
     }
     else if ( name == Page::getFactoryName() ) {
         obj = new Page();

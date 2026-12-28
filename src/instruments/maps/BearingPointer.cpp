@@ -15,8 +15,8 @@ BEGIN_SLOTTABLE(BearingPointer)
 END_SLOTTABLE(BearingPointer)
 
 BEGIN_SLOT_MAP(BearingPointer)
-    ON_SLOT(1, setSlotHeadGraphic, graphics::Graphic)
-    ON_SLOT(2, setSlotTailGraphic, graphics::Graphic)
+    ON_SLOT(1, setSlotHeadGraphic, graphics::IGraphic)
+    ON_SLOT(2, setSlotTailGraphic, graphics::IGraphic)
 END_SLOT_MAP()
 
 BEGIN_EVENT_HANDLER(BearingPointer)
@@ -56,7 +56,7 @@ void BearingPointer::draw()
     lcSaveMatrix();
         if (!c) lcTranslate(0, dis);
         lcRotate(myRotation);
-        graphics::Graphic::draw();
+        graphics::IGraphic::draw();
     lcRestoreMatrix();
 }
 
@@ -202,7 +202,7 @@ void BearingPointer::updateData(const double dt)
 //------------------------------------------------------------------------------
 // setSlotHeadGraphic() - sets the head graphic for the bearing pointer
 //------------------------------------------------------------------------------
-bool BearingPointer::setSlotHeadGraphic(const graphics::Graphic* const newH)
+bool BearingPointer::setSlotHeadGraphic(const graphics::IGraphic* const newH)
 {
     bool ok = false;
     if (head != nullptr) {
@@ -218,7 +218,7 @@ bool BearingPointer::setSlotHeadGraphic(const graphics::Graphic* const newH)
 //------------------------------------------------------------------------------
 // setSlotTailGraphic() - sets the tail graphic for the bearing pointer
 //------------------------------------------------------------------------------
-bool BearingPointer::setSlotTailGraphic(const graphics::Graphic* const newT)
+bool BearingPointer::setSlotTailGraphic(const graphics::IGraphic* const newT)
 {
     bool ok = false;
     if (tail != nullptr) {
