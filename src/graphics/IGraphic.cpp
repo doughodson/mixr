@@ -1215,7 +1215,7 @@ namespace mixr {
                     const auto msg2{ dynamic_cast<const base::IList*>(obj2) };
                     if (msg2 != nullptr) {
                         float values[3];
-                        int n = msg2->getNumberList(values, 3);
+                        auto n = msg2->getNumberList(values, 3);
                         if (n == 2) {
                             vertices[nv].set(values[0], values[1], 0.0f);
                             nv++;

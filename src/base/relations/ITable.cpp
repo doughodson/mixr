@@ -155,16 +155,16 @@ void ITable::findMinMax(double* minValue, double* maxValue) const
 //------------------------------------------------------------------------------
 bool ITable::loadVector(const IList& list, double** table, unsigned int* nn)
 {
-    const std::size_t n{list.entries()};
+    const auto n{list.entries()};
     if (n <= 0) return false;
 
     const auto p = new double[n];
     const std::size_t n2{list.getNumberList(p, n)};
-    bool ok{(n == n2)};
+    auto ok{n == n2};
     if (ok) {
         // Have the data!
         *table = p;
-        *nn = n;
+        *nn = unsigned int(n);
     } else {
         // Something is wrong, free the table
         delete[] p;
@@ -178,12 +178,12 @@ bool ITable::loadVector(const IList& list, double** table, unsigned int* nn)
 //------------------------------------------------------------------------------
 bool ITable::setDataTable(const IList* const sdtobj)
 {
-    bool ok {true};
+    auto ok{true};
     if (sdtobj != nullptr) {
         // First determine the size of the table -- ALL breakpoint data MUST
         // have been set first (order in input file) to determine the size
         // of the data table
-        const unsigned int ts {tableSize()};
+        const auto ts {tableSize()};
         if (ts > 0) {
             // Allocate table space and load the table
             const auto p = new double[ts];

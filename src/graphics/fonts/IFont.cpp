@@ -278,8 +278,8 @@ bool IFont::setSlotLookupTable(const base::IList* const x)
     // Load the LUT
     if (pLUT == nullptr) pLUT = new unsigned char[LUT_SIZE];
     int values[LUT_SIZE];
-    int nn = x->getNumberList(values, LUT_SIZE);
-    int ii = 0;
+    auto nn = x->getNumberList(values, LUT_SIZE);
+    auto ii{ 0 };
     // Transfer the table
     while (ii < nn) {
         pLUT[ii] = ( (values[ii] >= 0 && values[ii] <= 255) ? char(values[ii]) : char(ii) );

@@ -1307,9 +1307,9 @@ base::IColor* Display::getColor(const int index)
 void Display::addColor(base::IColor* cc)
 {
    if (cc != nullptr && colorTable != nullptr) {
-      int i = colorTable->entries();
+      auto i = colorTable->entries();
       char cbuf[20];
-      std::sprintf(cbuf,"%i",i);
+      std::sprintf(cbuf,"%i",int(i));
       colorTable->put( new base::Pair(cbuf, cc) );
    }
 }
