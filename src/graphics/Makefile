@@ -29,6 +29,7 @@ OBJS =  \
 	Display.o \
 	factory.o \
 	IGraphic.o \
+	Graphic.o \
 	Image.o \
 	Material.o \
 	Page.o \

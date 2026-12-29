@@ -32,11 +32,13 @@ class Material;
 
 //------------------------------------------------------------------------------
 // Class:       IGraphic
-// Base class:  Object -> IComponent -> Graphic
 //
-// Description: Base class for the graphic objects.  Provides list of vertices,
+// Description: Interface class for the graphic objects.  Provides list of vertices,
 //              transformation matrix, color, linewidth, etc.
 //              NOTE: Graphic objects REQUIRE a Display class to function.
+//
+//------------------------------------------------------------------------------
+// EDL Interface:
 //
 // Factory name: IGraphic
 // Slots:
@@ -74,6 +76,7 @@ class Material;
 //    SET_FLASHRATE     (INumber)       ! Sets flash rate
 //    SET_VISIBILITY    (INumber)       ! Sets visibility flag
 //
+//------------------------------------------------------------------------------
 // Public methods: Base class public methods, plus ...
 //
 //      Display* getDisplay()
