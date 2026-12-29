@@ -164,7 +164,7 @@ bool ITable::loadVector(const IList& list, double** table, unsigned int* nn)
     if (ok) {
         // Have the data!
         *table = p;
-        *nn = unsigned int(n);
+        *nn = (unsigned int)n;
     } else {
         // Something is wrong, free the table
         delete[] p;
